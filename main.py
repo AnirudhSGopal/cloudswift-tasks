@@ -11,11 +11,12 @@ if not api_key or api_key == "your_api_key_here":
 
 client = genai.Client(api_key=api_key)
 
-prompt = "Explain how AI works in simple terms, in 3 sentences."
-print(f"Prompt: {prompt}\n")
+prompt = input("Prompt: ").strip()
+if not prompt:
+    sys.exit("No prompt entered.")
 
 response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
 )
-print(response.text)
+print(f"\n{response.text}")
