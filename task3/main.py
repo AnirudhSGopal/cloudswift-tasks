@@ -11,7 +11,7 @@ if not api_key or api_key == "your_api_key_here":
 
 client = genai.Client(api_key=api_key)
 
-PROMPT_TEMPLATE = """Classify the support ticket into:
+prompt_template = """Classify the support ticket into:
 - Category: Billing, Technical, Access/Account, or General
 - Priority: Low, Medium, or High
 
@@ -45,7 +45,7 @@ Now classify this ticket:
 Ticket: "{ticket}"
 """
 
-SAMPLE_TICKETS = [
+tickets = [
     "My card was declined even though it works everywhere else, can you check my invoice?",
     "I'm locked out of my account after enabling 2FA and I have a client demo in 20 minutes!",
     "This app is completely useless!! Nothing works and I'm losing my mind, fix it NOW!!",
@@ -53,12 +53,11 @@ SAMPLE_TICKETS = [
     "Where can I find your API rate limits documentation?",
 ]
 
-for i, ticket in enumerate(SAMPLE_TICKETS, start=1):
-    response = client.models.generate_content(
+for i, ticket in enumerate(tickets, 1):
+    res = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=PROMPT_TEMPLATE.format(ticket=ticket),
+        contents=prompt_template.format(ticket=ticket),
     )
-    print(f"--- Ticket {i} ---")
-    print(f"Message: {ticket}")
-    print(response.text.strip())
-    print()
+    print(f"Ticket {i}: {ticket}")
+    print(res.text.strip())
+    print("-" * 40)
