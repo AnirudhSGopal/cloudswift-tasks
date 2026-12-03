@@ -45,7 +45,7 @@ Now classify this ticket:
 Ticket: "{ticket}"
 """
 
-tickets = [
+sample_tickets = [
     "My card was declined even though it works everywhere else, can you check my invoice?",
     "I'm locked out of my account after enabling 2FA and I have a client demo in 20 minutes!",
     "This app is completely useless!! Nothing works and I'm losing my mind, fix it NOW!!",
@@ -53,11 +53,27 @@ tickets = [
     "Where can I find your API rate limits documentation?",
 ]
 
-for i, ticket in enumerate(tickets, 1):
+
+def classify(ticket):
     res = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt_template.format(ticket=ticket),
     )
-    print(f"Ticket {i}: {ticket}")
     print(res.text.strip())
     print("-" * 40)
+
+
+print("Support Ticket Classifier (type 'demo' for 5 samples, or 'exit' to quit)\n")
+
+while True:
+    ticket = input("Ticket: ").strip()
+    if not ticket:
+        continue
+    if ticket.lower() in {"exit", "quit"}:
+        break
+    if ticket.lower() == "demo":
+        for i, t in enumerate(sample_tickets, 1):
+            print(f"\nSample {i}: {t}")
+            classify(t)
+        continue
+    classify(ticket)
