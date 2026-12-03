@@ -59,21 +59,23 @@ def classify(ticket):
         model="gemini-2.5-flash",
         contents=prompt_template.format(ticket=ticket),
     )
+    print(f"\nTicket: {ticket}")
     print(res.text.strip())
     print("-" * 40)
 
 
-print("Support Ticket Classifier (type 'demo' for 5 samples, or 'exit' to quit)\n")
+print("Sample Issues:")
+for i, t in enumerate(sample_tickets, 1):
+    print(f"  {i}. {t}")
+print("\nPick a number (1-5), type your own ticket, or type 'exit' to quit.\n")
 
 while True:
-    ticket = input("Ticket: ").strip()
-    if not ticket:
+    choice = input("Enter choice or ticket: ").strip()
+    if not choice:
         continue
-    if ticket.lower() in {"exit", "quit"}:
+    if choice.lower() in {"exit", "quit"}:
         break
-    if ticket.lower() == "demo":
-        for i, t in enumerate(sample_tickets, 1):
-            print(f"\nSample {i}: {t}")
-            classify(t)
-        continue
-    classify(ticket)
+    if choice.isdigit() and 1 <= int(choice) <= len(sample_tickets):
+        classify(sample_tickets[int(choice) - 1])
+    else:
+        classify(choice)
