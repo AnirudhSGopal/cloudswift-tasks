@@ -4,7 +4,7 @@ import sys
 from enum import Enum
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from pydantic import BaseModel
 
 load_dotenv()
@@ -34,18 +34,18 @@ class CandidateProfile(BaseModel):
 
 resumes = [
     """
-    Rohan Sharma
-    Email: rohan.sharma@devmail.com
+    Anirudh Malu
+    Email: anirudh@gmail.com
     Summary: Backend engineer with 4.5 years of experience building REST APIs and microservices.
     Skills: Python, FastAPI, PostgreSQL, Docker, Redis
     """,
     """
-    HEY!! I'm Priya Nair - reach me at priya.nair99@gmail.com
+    HEY!! I'm Rohan Sharma - reach me at anirudh.malu@gmail.com
     been doing React, TypeScript, Next.js & Tailwind CSS for like 2 yrs now...
     also touched Figma a bit. looking for frontend roles!
     """,
     """
-    Name - Arjun Mehta | Contact: arjun.mehta@cloudops.io
+    Name - Arjun  | Contact: arjun.mehta@cloudops.io
     3 years working on AWS (EC2, S3, EKS), Terraform, Kubernetes, CI/CD pipelines with GitHub Actions & Linux.
     """,
 ]
@@ -56,11 +56,19 @@ config = types.GenerateContentConfig(
 )
 
 for i, resume in enumerate(resumes, 1):
-    res = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=f"Extract the candidate profile from this resume:\n{resume}",
-        config=config,
-    )
+    prompt = f"Extract the candidate profile from this resume:\n{resume}"
+    try:
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config=config,
+        )
+    except errors.ServerError:
+        res = client.models.generate_content(
+            model="gemini-2.5-flash-lite",
+            contents=prompt,
+            config=config,
+        )
     data = json.loads(res.text)
     print(f"--- Resume {i} ---")
     print(json.dumps(data, indent=2))
