@@ -38,9 +38,7 @@ faqs = [
 
 def cosine_similarity(a, b):
     dot = sum(x * y for x, y in zip(a, b))
-    norm_a = math.sqrt(sum(x * x for x in a))
-    norm_b = math.sqrt(sum(y * y for y in b))
-    return dot / (norm_a * norm_b)
+    return dot / (math.hypot(*a) * math.hypot(*b))
 
 
 faq_res = client.models.embed_content(model="gemini-embedding-001", contents=faqs)
