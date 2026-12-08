@@ -5,11 +5,10 @@ Embeds 20 CloudSwift IT/cloud FAQs using `gemini-embedding-001` and finds the to
 ## How to run
 
 ```bash
-pip install -r requirements.txt
-cp .env.example .env
+pip install google-genai python-dotenv
 ```
 
-Add your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to `.env`, then run:
+Create a `.env` file with your `GEMINI_API_KEY`, then run:
 
 ```bash
 python main.py
